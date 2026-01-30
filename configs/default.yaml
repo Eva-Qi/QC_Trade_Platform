@@ -1,0 +1,59 @@
+# QC_Trade_Platform Default Configuration
+
+engine:
+  mode: backtest          # backtest | live
+  symbol: BTCUSDT
+  starting_capital: 100000.0
+
+data:
+  source: csv             # csv | binance | tardis
+  tick_buffer_size: 12000
+  csv_path: data/raw/
+
+orderbook:
+  levels: 25              # order book depth levels
+  fill_ratio: 0.5         # walk-the-book fill assumption
+
+alpha:
+  model: lightgbm
+  feature_dim: 17
+  prediction_horizon_ticks: 300
+  retrain_interval: 2000
+  buffer_max_size: 1000
+  buffer_min_size: 30
+  top_quantile: 98
+  bottom_quantile: 2
+  extremeness_threshold: 0.3
+  insight_interval_minutes: 2
+  insight_duration_minutes: 150
+  enable_short_selling: true
+  max_short_exposure_pct: 1.0
+
+  lightgbm:
+    n_estimators: 50
+    learning_rate: 0.1
+    max_depth: 4
+    num_leaves: 15
+    min_child_samples: 10
+    subsample: 0.8
+    colsample_bytree: 0.8
+
+risk:
+  stop_loss_pct: 0.01     # 1%
+  take_profit_pct: 0.03   # 3%
+  min_position_value: 0.00005
+
+execution:
+  fee_rate_maker: 0.001   # 0.1%
+  fee_rate_taker: 0.002   # 0.2%
+  latency_ms: 50          # simulated latency
+
+logging:
+  level: INFO
+  prefixes:
+    - ENGINE
+    - DATA
+    - BOOK
+    - ALPHA
+    - RISK
+    - EXEC

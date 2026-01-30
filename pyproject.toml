@@ -1,0 +1,47 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "qc-trade-platform"
+version = "0.1.0"
+description = "Standalone crypto trade simulation platform with order book modeling, order flow analysis, and ML-driven alpha generation"
+requires-python = ">=3.11"
+dependencies = [
+    "numpy>=1.24",
+    "pandas>=2.0",
+    "lightgbm>=4.0",
+    "scikit-learn>=1.3",
+    "sortedcontainers>=2.4",
+    "websockets>=12.0",
+    "aiohttp>=3.9",
+    "ccxt>=4.0",
+    "pyarrow>=14.0",
+    "pyyaml>=6.0",
+    "python-dotenv>=1.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0",
+    "pytest-asyncio>=0.23",
+    "mypy>=1.5",
+    "ruff>=0.1",
+    "ipykernel>=6.25",
+]
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "W"]
+
+[tool.mypy]
+python_version = "3.11"
+warn_return_any = true
+warn_unused_configs = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
